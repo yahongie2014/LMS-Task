@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('otp');
             $table->nullableMorphs('customable'); // customable_id & customable_type
             $table->boolean('is_new')->default(false);
-            $table->timestamp('expires_at');
+            $table->timestamp('expires_at')->nullable();
             $table->timestamp('verified_at')->nullable();
             $table->timestamps();
         });

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('plan_id')->constrained()->onDelete('cascade');
-            $table->timestamp('starts_at');
-            $table->timestamp('expires_at');
+            $table->timestamp('starts_at')->useCurrent();
+            $table->timestamp('expires_at')->nullable();
             $table->string('status')->default('active'); // active, expired, cancelled
             $table->timestamps();
             $table->softDeletes();
